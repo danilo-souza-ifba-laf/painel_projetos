@@ -1,0 +1,33 @@
+IFBA — Explore sua graduação
+
+ARQUIVOS
+index.html: estrutura e conteúdo da página.
+style.css: estilos e adaptação para celular.
+app.js: cursos, busca, filtros, favoritos e comparação.
+LICENSE: licença MIT para o código original.
+
+COMO ABRIR
+Extraia o ZIP, mantenha os três arquivos na mesma pasta e abra index.html
+em um navegador atualizado. Nenhuma instalação ou compilação é necessária.
+
+COMO HOSPEDAR
+Envie index.html, style.css e app.js para a mesma pasta pública de um
+servidor web, como Apache ou Nginx. Não depende da hospedagem da demonstração.
+Para teste local opcional: python3 -m http.server 8080
+Depois acesse http://localhost:8080.
+
+DADOS DOS CURSOS
+A amostra contém 12 opções. Edite a constante rows em app.js para atualizar
+nome, campus, grau e turno. O campo annualAuthorizedSeats armazena a quantidade
+de vagas anuais autorizadas; null aparece como “A confirmar”.
+
+ESTADO DESTA ENTREGA
+Este pacote corresponde à versão publicada com o campo de vagas anuais.
+O preenchimento com todos os quantitativos do e-MEC ainda não foi concluído;
+os valores permanecem “A confirmar”. Não confundir vagas anuais autorizadas
+com vagas ofertadas em uma seleção do Sisu.
+
+TECNOLOGIAS
+HTML5, CSS e JavaScript puro, sem bibliotecas externas ou banco de dados.
+Favoritos ficam no próprio navegador. Não há integração automática com e-MEC.
+Código sob MIT; marcas e conteúdos institucionais não são abrangidos por ela.
