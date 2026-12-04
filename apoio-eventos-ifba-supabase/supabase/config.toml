@@ -1,0 +1,4 @@
+project_id = "apoio-eventos-ifba"
+
+[functions.apoio]
+verify_jwt = false

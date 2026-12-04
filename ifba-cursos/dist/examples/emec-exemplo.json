@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "notes": "Exemplo de formato próprio, baseado em consulta ao e-MEC de 28/10/2026. Não é exportação nativa nem catálogo completo.",
+  "courses": [
+    {
+      "ies_code": "599",
+      "emec_code": "1342789",
+      "emec_name": "ARQUITETURA E URBANISMO",
+      "campus": "Barreiras",
+      "municipality": "Barreiras",
+      "degree": "Bacharelado",
+      "modality": "Presencial",
+      "annual_authorized_seats": 30,
+      "emec_status": "Em atividade",
+      "emec_source_url": "https://emec.mec.gov.br/emec/consulta-cadastro/detalhamento/d96957f455f6405d14c6542552b0f6eb/NTk5/c1b85ea4d704f246bcced664fdaeddb6/QVJRVUlURVRVUkEgRSBVUkJBTklTTU8=",
+      "emec_checked_at": "2026-10-28"
+    },
+    {
+      "ies_code": "599",
+      "emec_code": "1724109",
+      "emec_name": "ANÁLISE E DESENVOLVIMENTO DE SISTEMAS",
+      "campus": "Seabra",
+      "municipality": "Seabra",
+      "degree": "Tecnológico",
+      "modality": "Presencial",
+      "annual_authorized_seats": 70,
+      "emec_status": "Em atividade",
+      "emec_source_url": "https://emec.mec.gov.br/emec/consulta-cadastro/detalhamento/d96957f455f6405d14c6542552b0f6eb/NTk5/c1b85ea4d704f246bcced664fdaeddb6/QU7BTElTRSBFIERFU0VOVk9MVklNRU5UTyBERSBTSVNURU1BUw==",
+      "emec_checked_at": "2026-10-28"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const src=fs.readFileSync(__dirname+'/../public/app.js','utf8').replace(/start\(\);\s*$/,'');
+const ctx=vm.createContext({document:{querySelector:()=>({})},window:{},console,Date,Intl,Map,Set,JSON,crypto:require('node:crypto').webcrypto,structuredClone});vm.runInContext(src,ctx);
+ctx.raw=JSON.parse(fs.readFileSync(__dirname+'/../data/efetivos.json'));ctx.sub=JSON.parse(fs.readFileSync(__dirname+'/../data/substitutos.json'));
+vm.runInContext(`state.records=[...validateRows(raw,'efetivo').map(source=>({id:'efetivo:'+source.matricula,type:'efetivo',registration:source.matricula,source,overrides:{},version:1})),...validateRows(sub,'substituto').map(source=>({id:'substituto:'+source.matricula,type:'substituto',registration:source.matricula,source,overrides:{},version:1}))];`,ctx);
+assert.equal(vm.runInContext('effectiveRows().length',ctx),2070);
+assert.equal(vm.runInContext("makePlan(validateRows(raw,'efetivo'),'efetivo').unchanged",ctx),1743);
+assert.throws(()=>vm.runInContext("validateRows([raw[0],raw[0]],'efetivo')",ctx));
+vm.runInContext(`state.records[0].overrides.disciplina='AJUSTE';let newer=structuredClone(raw);newer[0].disciplina='ORIGEM NOVA';`,ctx);
+assert.equal(vm.runInContext("makePlan(validateRows(newer,'efetivo'),'efetivo').conflicts.length",ctx),1);
+assert.equal(vm.runInContext("makePlan(validateRows(raw.slice(1),'efetivo'),'efetivo').missing",ctx),1);
+vm.runInContext("model().areas=[{id:'a',name:'Informática'}];model().mapping['CIÊNCIA DA COMPUTAÇÃO']='a';",ctx);
+assert.ok(vm.runInContext("state.records.filter(r=>area(r)==='Informática').length",ctx)>0);
+assert.equal(vm.runInContext('counts(state.records,area).reduce((n,x)=>n+x[1],0)',ctx),2070);
+vm.runInContext("model().assignments[state.records[0].id]='a';filter.type='substituto';",ctx);
+assert.equal(vm.runInContext('effectiveRows().length',ctx),327);
+console.log('8 verificações: totais, reimportação, duplicidade, conflito manual, ausentes, agrupamento, conservação dos totais e filtro: OK');
