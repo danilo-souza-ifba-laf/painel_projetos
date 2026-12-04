@@ -1,10 +1,10 @@
 // Use JSON válido no objeto abaixo. Informe apenas a chave publicável.
 window.APOIO_CONFIG = {
-  "url": "https://SEU-PROJETO.supabase.co",
-  "publicKey": "SUA_CHAVE_PUBLICAVEL",
+  "url": "https://cexwpdqlqcoerxhtqnjt.supabase.co",
+  "publicKey": "sb_publishable_jMk86hnjebgp42RVMQ1LbA_7K7fbNPM",
   "emails": {
-    "proen": "proen@apoio.example.org",
-    "prpgi": "prpgi@apoio.example.org",
-    "proex": "proex@apoio.example.org"
+    "proen": "proen@ifba.edu.br",
+    "prpgi": "proensinosuperior@ifba.edu.br",
+    "proex": "reestruturacao@ifba.edu.br"
   }
 };
